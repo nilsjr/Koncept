@@ -5,37 +5,39 @@
     ':automergePatch',
     ':automergeMinor',
     ':automergeBranch',
-    ':automergeDigest'
+    ':automergeDigest',
   ],
-  dependencyDashboard: false,
+  dependencyDashboard: {
+    enabled: false,
+  },
   baseBranchPatterns: [
-    'develop'
+    'develop',
   ],
   schedule: [
-    'before 5am on saturday'
+    'before 5am on saturday',
   ],
   packageRules: [
     {
       groupName: 'kotlin',
       matchPackageNames: [
         '/^org.jetbrains.kotlin/',
-        '/^com.google.devtools.ksp/'
-      ]
+        '/^com.google.devtools.ksp/',
+      ],
     },
     {
       groupName: 'detekt',
       matchPackageNames: [
         '/^dev\\.detekt/',
-        'io.nlopez.compose.rules:detekt'
-      ]
+        'io.nlopez.compose.rules:detekt',
+      ],
     },
     {
       description: 'Automerge non-major updates',
       matchUpdateTypes: [
         'patch',
-        'minor'
+        'minor',
       ],
-      automerge: true
-    }
-  ]
+      automerge: true,
+    },
+  ],
 }
